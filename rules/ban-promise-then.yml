@@ -1,0 +1,8 @@
+id: ban-promise-then
+message: Do not chain .then(. Handle Promise<Result<T, E>> with async/await.
+severity: error
+language: TypeScript
+files:
+  - src/**/*.ts
+rule:
+  pattern: $P.then($$$)

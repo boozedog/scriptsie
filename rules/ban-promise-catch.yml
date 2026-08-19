@@ -1,0 +1,8 @@
+id: ban-promise-catch
+message: Do not chain .catch(. Handle Promise<Result<T, E>> with async/await.
+severity: error
+language: TypeScript
+files:
+  - src/**/*.ts
+rule:
+  pattern: $P.catch($$$)

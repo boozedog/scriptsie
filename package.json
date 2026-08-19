@@ -1,0 +1,22 @@
+{
+  "name": "scriptsie",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "scriptc guardrails demo — echo CLI",
+  "scripts": {
+    "postinstall": "node node_modules/@ast-grep/cli/postinstall.js && find node_modules/@oxlint-tsgolint -name tsgolint -type f -exec chmod +x {} + 2>/dev/null || true",
+    "lint": "oxlint --type-aware",
+    "ast": "sg scan",
+    "coverage": "scriptc coverage src/main.ts",
+    "build": "scriptc build src/main.ts -o result/scriptsie"
+  },
+  "devDependencies": {
+    "@ast-grep/cli": "^0.39.4",
+    "@types/node": "^24.0.0",
+    "oxlint": "1.78.0",
+    "oxlint-tsgolint": "7.0.2000",
+    "scriptc": "0.0.31",
+    "typescript": "^7.0.0"
+  }
+}

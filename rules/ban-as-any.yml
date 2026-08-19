@@ -1,0 +1,8 @@
+id: ban-as-any
+message: Do not use as any.
+severity: error
+language: TypeScript
+files:
+  - src/**/*.ts
+rule:
+  pattern: $EXPR as any

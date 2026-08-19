@@ -1,0 +1,8 @@
+id: ban-new-promise
+message: Do not use new Promise(. Use Promise<Result<T, E>> and async/await instead.
+severity: error
+language: TypeScript
+files:
+  - src/**/*.ts
+rule:
+  pattern: new Promise($$$)
