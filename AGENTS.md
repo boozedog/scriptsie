@@ -61,10 +61,26 @@ npm install
 just check
 ```
 
+## Static / island gates (automated)
+
+`just check` enforces:
+
+1. **`npm run config:gate`** — `package.json` and `justfile` MUST NOT pass `--dynamic` to `scriptc build` or `scriptc run`.
+2. **`npm run coverage:gate`** — `scriptc coverage` output MUST contain `fully static`.
+3. **`npm run coverage:gate-dynamic`** — `scriptc coverage --dynamic` MUST report `compile dynamically   0` (zero island sites).
+4. **`npm run build`** — default `scriptc build` (no `--dynamic`); fails on SC2013 island imports.
+
 ## AST bans (ast-grep)
 
-Rules in `rules/` forbid `new Promise(`, `.then(`, `.catch(`, and `as any` in `src/**/*.ts`. No suppression comments in v1.
+Rules in `rules/` forbid:
+
+- `new Promise(`, `.then(`, `.catch(`, `as any` in `src/**/*.ts`
+- imports from `effect`, `better-result`, `neverthrow`, `valibot`, `ts-pattern` in `src/**/*.ts`
+
+`config:gate` (grep) blocks `--dynamic` on `scriptc build`/`run` in `package.json` and `justfile`.
+
+No suppression comments in v1.
 
 ## Optional v2
 
-A ts-morph “must consume Result” checker is optional. v1 relies on exhaustive `switch`, explicit return types, and AST bans.
+A ts-morph “must consume Result” checker is optional. v1 relies on exhaustive `switch`, explicit return types, AST bans, and coverage gates.

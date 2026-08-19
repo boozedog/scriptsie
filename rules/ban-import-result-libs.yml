@@ -1,0 +1,9 @@
+id: ban-import-result-libs
+message: Do not import effect, better-result, neverthrow, valibot, or ts-pattern.
+severity: error
+language: TypeScript
+files:
+  - src/**/*.ts
+rule:
+  kind: import_statement
+  regex: from ["'](effect|better-result|neverthrow|valibot|ts-pattern)

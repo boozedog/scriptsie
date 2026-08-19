@@ -3,7 +3,9 @@ set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
 check:
     npm run lint
     npm run ast
-    npm run coverage
+    npm run config:gate
+    npm run coverage:gate
+    npm run coverage:gate-dynamic
     npm run build
     just smoke
 
