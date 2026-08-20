@@ -8,7 +8,7 @@ import {
 } from "./messages.ts";
 import { type ToolSpec } from "./tools.ts";
 
-const OPENAI_TIMEOUT_MS = 30_000;
+const OPENAI_TIMEOUT_MS = 120_000;
 
 type OpenAIToolCall = {
   id?: string;
@@ -149,7 +149,7 @@ async function liveComplete(
   });
 
   try {
-    const response = await fetch("https://api.openai.com/v1/chat/completions", {
+    const response = await fetch(`${config.openai_base_url}/chat/completions`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${config.openai_api_key}`,
@@ -174,7 +174,12 @@ async function liveComplete(
         }
       }
     }
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && error.name === "TimeoutError") {
+      return err(
+        new OpenAIError(`OpenAI request timed out after ${OPENAI_TIMEOUT_MS}ms`),
+      );
+    }
     return err(new OpenAIError("network error calling OpenAI"));
   }
 }

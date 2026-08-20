@@ -13,4 +13,4 @@ smoke:
     test "$(printf 'typed\n' | ./result/scriptsie)" = "typed"
     test "$(./result/scriptsie --json '{"message":"hi"}')" = "hi"
     test "$(SCRIPTSIE_FAKE=1 ./result/scriptsie list the files)" = "Listed workspace entries."
-    ! ./result/scriptsie missing-config-test 2>/dev/null
+    ! HOME="$(mktemp -d)" ./result/scriptsie missing-config-test 2>/dev/null

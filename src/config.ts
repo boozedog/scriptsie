@@ -5,12 +5,21 @@ import { ConfigError } from "./errors.ts";
 
 export type Config = {
   openai_api_key: string;
+  openai_base_url: string;
   model: string;
   max_steps: number;
 };
 
+const DEFAULT_OPENAI_BASE_URL = "https://api.openai.com/v1";
 const DEFAULT_MODEL = "gpt-4o-mini";
 const DEFAULT_MAX_STEPS = 8;
+
+function stripTrailingSlash(url: string): string {
+  if (url.endsWith("/")) {
+    return url.slice(0, -1);
+  }
+  return url;
+}
 
 function isArrayValue(value: ConfigJson): boolean {
   const bound = value;
@@ -19,6 +28,7 @@ function isArrayValue(value: ConfigJson): boolean {
 
 type ConfigJson = {
   openai_api_key?: string;
+  openai_base_url?: string;
   model?: string;
   max_steps?: number;
 };
@@ -51,6 +61,20 @@ function parseConfigJson(raw: string): Result<Config, ConfigError> {
     return err(new ConfigError("openai_api_key must be a non-empty string"));
   }
 
+  let openai_base_url = DEFAULT_OPENAI_BASE_URL;
+  if (parsed.openai_base_url !== undefined) {
+    if (typeof parsed.openai_base_url !== "string" || parsed.openai_base_url === "") {
+      return err(new ConfigError("openai_base_url must be a non-empty string"));
+    }
+    if (
+      !parsed.openai_base_url.startsWith("http://") &&
+      !parsed.openai_base_url.startsWith("https://")
+    ) {
+      return err(new ConfigError("openai_base_url must start with http:// or https://"));
+    }
+    openai_base_url = stripTrailingSlash(parsed.openai_base_url);
+  }
+
   let model = DEFAULT_MODEL;
   if (parsed.model !== undefined) {
     if (typeof parsed.model !== "string" || parsed.model === "") {
@@ -74,6 +98,7 @@ function parseConfigJson(raw: string): Result<Config, ConfigError> {
 
   return ok({
     openai_api_key: parsed.openai_api_key,
+    openai_base_url,
     model,
     max_steps,
   });
@@ -100,6 +125,7 @@ export function loadConfig(): Result<Config, ConfigError> {
 export function fakeConfig(): Config {
   return {
     openai_api_key: "fake-key",
+    openai_base_url: DEFAULT_OPENAI_BASE_URL,
     model: DEFAULT_MODEL,
     max_steps: DEFAULT_MAX_STEPS,
   };

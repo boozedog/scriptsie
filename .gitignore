@@ -1,5 +1,6 @@
 node_modules/
 result/
 .scriptc/
+.direnv/
 stdout.txt
 stderr.txt

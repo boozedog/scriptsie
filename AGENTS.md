@@ -18,7 +18,7 @@ Develop inside the Nix flake: `nix develop` (clang, lld, node 24, just).
 - Pin or concretize generics so scriptc does not SC1090 on `_tag` reads (see `Ok<T>`, `Err<E>` aliases).
 - Domain `async` functions MUST return `Promise<Result<T, E>>` (alias `Task<T, E>`).
 - Live HTTP MUST use `fetch` + `await` on `Response.json()` or `Response.text()`. scriptc `0.0.31` projects these as static.
-- Live `fetch` MUST pass `signal: AbortSignal.timeout(<finite ms>)` (hardcode a constant in source, e.g. 30s). Do not add env vars or config fields for timeout in v0.
+- Live `fetch` MUST pass `signal: AbortSignal.timeout(<finite ms>)` (hardcode a constant in source, currently 120s in `src/openai.ts`). Do not add env vars or config fields for timeout in v0.
 - Use **tagged errors**: `class X extends Error { readonly _tag = "X" as const }`.
 - Validate JSON with `JSON.parse(s) as { message: string }` plus runtime shape checks (scriptc validates the cast).
 - Before `process.argv[i]`, check `process.argv.length` (arrays are dense; `argv[i] ?? fallback` traps).
@@ -58,6 +58,7 @@ Live agent runs read **`~/.scriptsie/config.json`** only:
 ```json
 {
   "openai_api_key": "sk-...",
+  "openai_base_url": "https://api.openai.com/v1",
   "model": "gpt-4o-mini",
   "max_steps": 8
 }
@@ -66,8 +67,11 @@ Live agent runs read **`~/.scriptsie/config.json`** only:
 | Field | Required | Default |
 | --- | --- | --- |
 | `openai_api_key` | yes (live run) | — |
+| `openai_base_url` | no | `https://api.openai.com/v1` |
 | `model` | no | `gpt-4o-mini` |
 | `max_steps` | no | `8` |
+
+Live Chat Completions requests use `POST {openai_base_url}/chat/completions` (default OpenAI host above). Invalid or non-http(s) `openai_base_url` → tagged `ConfigError`, exit 1.
 
 Missing file, invalid JSON, or bad shape → tagged `ConfigError`, exit 1.
 

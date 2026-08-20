@@ -6,7 +6,7 @@
   "description": "scriptc guardrails demo — echo CLI",
   "scripts": {
     "postinstall": "node node_modules/@ast-grep/cli/postinstall.js && find node_modules/@oxlint-tsgolint -name tsgolint -type f -exec chmod +x {} + 2>/dev/null || true",
-    "lint": "oxlint --type-aware",
+    "lint": "oxlint --type-aware -c .oxlintrc.json src",
     "ast": "sg scan && sg test --skip-snapshot-tests",
     "config:gate": "bash -eu -o pipefail -c '! grep -E \"scriptc (build|run).*--dynamic\" package.json justfile'",
     "coverage": "scriptc coverage src/main.ts",
