@@ -15,6 +15,7 @@
           buildInputs = with pkgs; [
             clang
             lld
+            zlib
             nodejs_24
             just
           ];

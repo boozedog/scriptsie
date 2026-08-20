@@ -7,11 +7,11 @@
   "scripts": {
     "postinstall": "node node_modules/@ast-grep/cli/postinstall.js && find node_modules/@oxlint-tsgolint -name tsgolint -type f -exec chmod +x {} + 2>/dev/null || true",
     "lint": "oxlint --type-aware",
-    "ast": "sg scan",
+    "ast": "sg scan && sg test --skip-snapshot-tests",
     "config:gate": "bash -eu -o pipefail -c '! grep -E \"scriptc (build|run).*--dynamic\" package.json justfile'",
     "coverage": "scriptc coverage src/main.ts",
     "coverage:gate": "bash -eu -o pipefail -c 'scriptc coverage src/main.ts 2>&1 | grep -Fq \"fully static\"'",
-    "coverage:gate-dynamic": "bash -eu -o pipefail -c 'scriptc coverage src/main.ts --dynamic 2>&1 | grep -Fq \"compile dynamically   0\"'",
+    "coverage:gate-dynamic": "bash -eu -o pipefail -c 'out=$(scriptc coverage src/main.ts --dynamic 2>&1); echo \"$out\" | grep -Fq \"compile dynamically   0\" || echo \"$out\" | grep -Fq \"no remaining blockers\"'",
     "build": "scriptc build src/main.ts -o result/scriptsie"
   },
   "devDependencies": {

@@ -1,0 +1,43 @@
+id: ban-async-self-await
+valid:
+  - |
+    for (let step = 0; step < config.max_steps; step++) {
+      await complete(config, messages, TOOL_SPECS);
+    }
+  - |
+    async function liveComplete(): Promise<string> {
+      const res = await fetch("https://api.openai.com/v1/chat/completions");
+      const body = await res.text();
+      return body;
+    }
+  - |
+    import * as readline from "node:readline";
+    const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+    rl.on("close", () => {
+      process.exit(0);
+    });
+invalid:
+  - |
+    async function waitFor(done: () => boolean): Promise<void> {
+      if (!done()) {
+        await waitFor(done);
+      }
+    }
+  - |
+    const waitFor = async (done: () => boolean): Promise<void> => {
+      if (!done()) {
+        await waitFor(done);
+      }
+    };
+  - |
+    let waitFor = async (done: () => boolean): Promise<void> => {
+      if (!done()) {
+        await waitFor(done);
+      }
+    };
+  - |
+    export async function waitFor(done: () => boolean): Promise<void> {
+      while (!done()) {
+        await waitFor(done);
+      }
+    }

@@ -1,3 +1,5 @@
 # ast-grep guardrails for scriptc TypeScript (see AGENTS.md).
 ruleDirs:
   - rules
+testConfigs:
+  - testDir: rule-tests

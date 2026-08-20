@@ -1,0 +1,17 @@
+id: ban-node-https
+message: >-
+  Do not import http / https or call http.request / https.request. Join network
+  I/O with fetch and await. Callback HTTP plus Task is how the waitFor mill
+  happened.
+severity: error
+language: TypeScript
+files:
+  - src/**/*.ts
+rule:
+  any:
+    - kind: import_statement
+      regex: from ["'](node:)?https["']
+    - kind: import_statement
+      regex: from ["'](node:)?http["']
+    - pattern: https.request($$$)
+    - pattern: http.request($$$)

@@ -1,0 +1,30 @@
+id: ban-node-https
+valid:
+  - |
+    import * as readline from "node:readline";
+    const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+    rl.on("close", () => {
+      process.exit(0);
+    });
+  - |
+    async function liveComplete(): Promise<Response> {
+      return await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: { Authorization: "Bearer sk-test", "Content-Type": "application/json" },
+        body: "{}",
+        signal: AbortSignal.timeout(30_000),
+      });
+    }
+  - |
+    import { readFileSync } from "node:fs";
+    import { join } from "node:path";
+    const path = join("/tmp", "config.json");
+    readFileSync(path, "utf8");
+invalid:
+  - import * as https from "node:https";
+  - import * as https from "https";
+  - import * as http from "node:http";
+  - import * as http from "http";
+  - import https from "node:https";
+  - https.request({});
+  - http.request({});

@@ -1,0 +1,26 @@
+id: ban-async-self-await
+message: >-
+  Do not recursively await the same function. That allocates unbounded Promises
+  and starves I/O. Use a bounded loop, or await host I/O (fetch). v0 MUST NOT
+  use recursive await for retry or directory walk; use a bounded for loop
+  instead (accepted false positive if a future rule flags tail-recursive retry).
+severity: error
+language: TypeScript
+files:
+  - src/**/*.ts
+rule:
+  any:
+    - pattern: await $F($$$)
+      inside:
+        kind: function_declaration
+        stopBy: end
+        has:
+          field: name
+          pattern: $F
+    - pattern: await $F($$$)
+      inside:
+        kind: variable_declarator
+        stopBy: end
+        has:
+          field: name
+          pattern: $F

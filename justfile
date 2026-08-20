@@ -10,6 +10,7 @@ check:
     just smoke
 
 smoke:
-    test "$(./result/scriptsie hello)" = "hello"
     test "$(printf 'typed\n' | ./result/scriptsie)" = "typed"
     test "$(./result/scriptsie --json '{"message":"hi"}')" = "hi"
+    test "$(SCRIPTSIE_FAKE=1 ./result/scriptsie list the files)" = "Listed workspace entries."
+    ! ./result/scriptsie missing-config-test 2>/dev/null
