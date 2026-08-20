@@ -36,12 +36,14 @@ Develop inside the Nix flake: `nix develop` (clang, lld, node 24, just).
 ## CLI (v1)
 
 ```
+scriptsie                         # interactive: echo stdin lines until EOF
 scriptsie [message...]
 scriptsie --json '{"message":"hi"}'
+scriptsie --interactive           # same as no args
 ```
 
+- No args (or `--interactive` / `-i`): read lines from stdin until EOF; echo each line to stdout (exit 0 on close).
 - Args: join argv after program name with spaces → stdout, exit 0.
-- No args: `UsageError` on stderr, exit 1.
 - `--json <string>`: parse `{ message: string }`, echo `message`; bad JSON/shape → tagged error, exit 1.
 
 ## Definition of done
@@ -50,7 +52,7 @@ scriptsie --json '{"message":"hi"}'
 - [x] `just check` exits 0
 - [x] `scriptc coverage` reports fully static for `src/main.ts`
 - [x] `./result/scriptsie hello` → `hello`, exit 0
-- [x] `./result/scriptsie` → usage on stderr, exit 1
+- [x] `./result/scriptsie` with piped stdin → echoes lines
 - [x] `./result/scriptsie --json '{"message":"hi"}'` → `hi`
 
 ## Verify

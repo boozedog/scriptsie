@@ -11,5 +11,5 @@ check:
 
 smoke:
     test "$(./result/scriptsie hello)" = "hello"
-    bash -c 'rm -f stdout.txt stderr.txt; ./result/scriptsie >stdout.txt 2>stderr.txt; r=$?; test "$r" -eq 1; test ! -s stdout.txt; grep -q "usage:" stderr.txt; rm -f stdout.txt stderr.txt'
+    test "$(printf 'typed\n' | ./result/scriptsie)" = "typed"
     test "$(./result/scriptsie --json '{"message":"hi"}')" = "hi"
